@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Affiliate Converter ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <style>
+        :root {
+            --pastel-yellow: #FEF9E7;
+            --light-pink: #FCE4EC;
+            --pink-red: #E91E63;
+            --soft-white: #ffffff;
+            --text-dark: #5D4037;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+
+        body { 
+            margin: 0; 
+            font-family: 'Quicksand', sans-serif; 
+            background: var(--pastel-yellow); 
+            color: var(--text-dark);
+            text-align: center; 
+        }
+
+        .container { 
+            max-width: 420px; 
+            margin: 30px auto; 
+            padding: 25px; 
+            background: var(--light-pink); 
+            border-radius: 30px; 
+            box-shadow: 0 10px 30px rgba(233, 30, 99, 0.15); 
+            border: 3px solid var(--soft-white);
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        h2 { 
+            color: var(--pink-red); 
+            font-family: 'Baloo 2', cursive;
+            font-weight: 800;
+            font-size: 28px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .price-tag {
+            background: var(--pink-red);
+            color: white;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .qr-container {
+            background: white;
+            padding: 15px;
+            border-radius: 20px;
+            margin: 10px 0;
+            border: 2px solid var(--pink-red);
+        }
+
+        .qr-image {
+            width: 100%;
+            max-width: 200px;
+            border-radius: 10px;
+        }
+
+        .payment-link {
+            display: block;
+            margin-top: 8px;
+            color: #4b4bb7;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 12px;
+            word-break: break-all;
+        }
+
+        button { 
+            width: 100%; 
+            padding: 15px; 
+            margin-top: 12px; 
+            border: none; 
+            border-radius: 15px; 
+            font-weight: 700; 
+            font-size: 16px;
+            cursor: pointer; 
+            transition: all 0.3s ease;
+            font-family: 'Quicksand', sans-serif;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+        }
+
+        button:disabled { background: #ccc !important; cursor: not-allowed; box-shadow: none; }
+        button:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+
+        .primary { background: var(--pink-red); color: white; }
+        .secondary { background: #FFAB91; color: white; }
+        .delete-btn { background: #ff4d4d; color: white; margin-top: 20px; font-size: 12px; padding: 10px; }
+
+        input { 
+            width: 100%; 
+            padding: 14px; 
+            margin-top: 10px; 
+            border-radius: 15px; 
+            border: 2px solid var(--soft-white); 
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .page { display: none; animation: fadeIn 0.4s ease; }
+        .active { display: block; }
+
+        #output { 
+            margin-top: 15px; 
+            background: var(--soft-white); 
+            padding: 15px; 
+            border-radius: 15px; 
+            font-size: 13px; 
+            word-break: break-all; 
+            border: 2px dashed var(--pink-red);
+            color: #333;
+        }
+
+        .instructions { 
+            text-align: left; 
+            font-size: 14px; 
+            margin-top: 15px; 
+            background: var(--soft-white);
+            padding: 15px;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <h2>🍓 AFFILIATE CONVERTER 🍓</h2>
+        <button class="primary" onclick="showPage('order')">🎀 ORDER PAGE</button>
+        <button class="secondary" onclick="showPage('status')">🔍 ORDER STATUS</button>
+        <button class="primary" style="background:#FFD54F; color:#5D4037;" onclick="showPage('adminLogin')">⚙️ ADMIN PANEL</button>
+    </div>
+
+    <!-- ORDER PAGE -->
+    <div id="order" class="page">
+        <h2>💳 Submit Payment</h2>
+        <div class="price-tag">PRICE: ₱40.00</div>
+        
+        <div class="qr-container">
+            <img src="https://i.imgur.com/4i4dWfb.jpeg" alt="Payment QR" class="qr-image">
+            <a href="https://i.imgur.com/4i4dWfb.jpeg" target="_blank" class="payment-link">🔗 Click here for Full Image Link</a>
+        </div>
+
+        <!-- UPDATED ADMIN FACEBOOK LINK -->
+        <p style="font-size: 12px; font-weight: 600; margin: 5px 0;">💌 Admin Account: <a href="https://www.facebook.com/andrea.nicls" target="_blank" style="color:var(--pink-red)">Click Here</a></p>
+        
+        <input type="text" id="reference" placeholder="Reference Number 📝">
+        <input type="text" id="affiliateId" placeholder="Affiliate ID 🆔">
+        <input type="text" id="referralCode" placeholder="Referral Code 🔑">
+        
+        <button id="submitBtn" class="primary" onclick="submitOrder()">SUBMIT ORDER 🌸</button>
+        <button class="secondary" onclick="returnHome()">⬅ BACK</button>
+    </div>
+
+    <!-- STATUS PAGE -->
+    <div id="status" class="page">
+        <h2>🔎 Check Order</h2>
+        <input type="text" id="checkRef" placeholder="Enter Reference Number">
+        <button class="primary" onclick="checkStatus()">CHECK STATUS ✨</button>
+        <div id="statusResult" style="margin-top:15px; font-weight:700;"></div>
+        <button class="secondary" style="margin-top:20px;" onclick="returnHome()">⬅ BACK</button>
+    </div>
+
+    <!-- INSTRUCTIONS -->
+    <div id="instructionsPage" class="page">
+        <h2>📋 Instructions</h2>
+        <div class="instructions">
+            1. 📱 Download **Super Clone** on Playstore.<br><br>
+            2. ✈️ Turn **AIRPLANE MODE ON** before login.<br><br>
+            3. 🌐 Turn on data once browser is opened.<br><br>
+            4. 🛍️ Login details and checkout.<br><br>
+            5. 🧊 **1 Clone = 1 Checkout** (No multiple accounts per clone).
+        </div>
+        <button class="primary" onclick="returnHome()">OKAY 🍭</button>
+    </div>
+
+    <!-- ADMIN LOGIN -->
+    <div id="adminLogin" class="page">
+        <h2>🔐 Admin Login</h2>
+        <input type="password" id="adminPass" placeholder="Admin Password">
+        <button class="primary" onclick="adminLogin()">LOGIN 🍒</button>
+        <button class="secondary" onclick="returnHome()">⬅ BACK</button>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div id="admin" class="page">
+        <h2>⚙️ Pending Orders</h2>
+        <div id="ordersList"></div>
+        <button class="secondary" onclick="location.reload()">LOGOUT 👋</button>
+    </div>
+</div>
+
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyCZvs52jdSSkHxYcPBQMbbh5TKiUX6dyNY",
+        authDomain: "myconverter-f16fd.firebaseapp.com",
+        projectId: "myconverter-f16fd",
+        storageBucket: "myconverter-f16fd.firebasestorage.app",
+        messagingSenderId: "643252391888",
+        appId: "1:643252391888:web:839ce91a42f3e8751f33d5",
+        databaseURL: "https://myconverter-f16fd-default-rtdb.firebaseio.com"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    function showPage(id){
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+    }
+
+    function returnHome(){ showPage('home'); }
+
+    function randomId(prefix){
+        return prefix + "-" + Math.random().toString(36).substring(2,15);
+    }
+
+    function generateLink(affiliateId, referralCode){
+        const base = "https://m.shein.com/ph/ark/11339";
+        return base + "?onelink=27/5e08uj4fwr2g" + 
+               "&requestId=" + randomId("olw") + 
+               "&url_from=affiliate_koc_" + affiliateId + 
+               "&campaign_id=1670" + 
+               "&behaviorId=campaign." + crypto.randomUUID() + 
+               "&ref=" + referralCode;
+    }
+
+    function submitOrder(){
+        const refInput = document.getElementById("reference");
+        const affInput = document.getElementById("affiliateId");
+        const codeInput = document.getElementById("referralCode");
+        const btn = document.getElementById("submitBtn");
+
+        if(!refInput.value || !affInput.value || !codeInput.value){
+            alert("All fields are required! 🎀");
+            return;
+        }
+
+        btn.innerText = "PROCESSING...";
+        btn.disabled = true;
+
+        db.ref("orders").push({
+            reference: refInput.value.trim(),
+            affiliateId: affInput.value.trim(),
+            referralCode: codeInput.value.trim(),
+            status: "pending",
+            convertedLink: "",
+            date: Date.now()
+        }).then(() => {
+            setTimeout(() => {
+                alert("ORDER SUBMITTED! CHECK YOUR ORDER STATUS USING YOUR REFERENCE NUMBER 🌸");
+                
+                refInput.value = "";
+                affInput.value = "";
+                codeInput.value = "";
+                
+                btn.innerText = "SUBMIT ORDER 🌸";
+                btn.disabled = false;
+                showPage('home');
+            }, 2000);
+        });
+    }
+
+    function checkStatus(){
+        const refVal = document.getElementById("checkRef").value.trim();
+        if(!refVal) { alert("Please enter your Reference Number 🍭"); return; }
+
+        db.ref("orders").orderByChild("reference").equalTo(refVal).once("value", snap => {
+            const resultDiv = document.getElementById("statusResult");
+            if(!snap.exists()){
+                resultDiv.innerHTML = "❌ No order found for this Reference Number.";
+                return;
+            }
+            snap.forEach(child => {
+                const data = child.val();
+                const id = child.key;
+                if(data.status === "pending"){
+                    resultDiv.innerHTML = "⏳ Waiting for approval...";
+                } else {
+                    resultDiv.innerHTML = `
+                        ✅ Approved!<br>
+                        <div id='output'>${data.convertedLink}</div>
+                        <button class="primary" onclick='copyLink("${data.convertedLink}")'>COPY LINK 🍓</button>
+                        <button class="primary" style="background:#4b4bb7" onclick='showPage("instructionsPage")'>VIEW INSTRUCTIONS 📋</button>
+                        <button class="delete-btn" onclick='deleteOrderHistory("${id}")'>🗑️ DELETE ORDER HISTORY</button>
+                    `;
+                }
+            });
+        });
+    }
+
+    function copyLink(link){
+        navigator.clipboard.writeText(link).then(() => alert("Copied to clipboard! 🎀"));
+    }
+
+    function deleteOrderHistory(id){
+        if(confirm("Are you sure you want to delete your order history? This cannot be undone. 🍒")){
+            db.ref("orders/" + id).remove().then(() => {
+                alert("History deleted successfully.");
+                document.getElementById("statusResult").innerHTML = "";
+                document.getElementById("checkRef").value = "";
+            });
+        }
+    }
+
+    function adminLogin(){
+        const pass = document.getElementById("adminPass").value;
+        if(pass === "andreagandamo123"){
+            showPage('admin');
+            loadOrders();
+        } else alert("Oops! Wrong password 🍒");
+    }
+
+    function loadOrders(){
+        db.ref("orders").on("value", snap => {
+            const container = document.getElementById("ordersList");
+            container.innerHTML = "";
+            snap.forEach(child => {
+                const id = child.key;
+                const data = child.val();
+                if(data.status === "pending"){
+                    container.innerHTML += `
+                        <div style="margin-bottom:15px; padding:15px; background:white; border-radius:15px; border:1px solid #ddd; text-align:left;">
+                            <b>Ref #:</b> ${data.reference}<br>
+                            <b>ID:</b> ${data.affiliateId}<br>
+                            <button class="primary" style="padding:8px; font-size:12px;" onclick="approveOrder('${id}','${data.affiliateId}','${data.referralCode}')">APPROVE & CONVERT ✅</button>
+                        </div>`;
+                }
+            });
+        });
+    }
+
+    function approveOrder(id, affiliateId, referralCode){
+        const link = generateLink(affiliateId, referralCode);
+        db.ref("orders/" + id).update({
+            status: "approved",
+            convertedLink: link
+        }).then(() => alert("Order Approved! ✨"));
+    }
+</script>
+
+</body>
+</html>
